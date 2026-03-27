@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Step Ordering Project</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo-area">
+                <span class="logo-main">Step</span>
+                <span class="logo-sub">Ordering</span>
+            </div>
+
+            <nav class="main-nav">
+
+                <div class="pages">
+                    <a href="#" class="nav-item active">Home</a>
+
+                    <div class="cart-box" onclick="toggleCart()">
+                        <div class="cart-btn">
+                            Cart <i class="fa-solid fa-cart-shopping"></i>
+                        </div>
+                        <span id="cart-count">0</span>
+                    </div>
+                </div>
+
+
+
+                <div class="log">
+                    <div id="guest-buttons">
+                        <button class="btn login-btn" onclick="openModal('login-modal')">Login</button>
+                        <button class="btn register-btn" onclick="openModal('register-modal')">Register</button>
+                    </div>
+
+                    <div id="user-profile" class="hidden">
+                        <span id="user-name">User</span>
+                        <button class="logout-btn" onclick="logout()">
+                            Log Out
+                        </button>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="banner">
+        <div class="overlay">
+            <h1>Fast And Efficient, Online Ordering You Must Try.</h1>
+        </div>
+    </section>
+
+    <div class="container main-wrapper">
+
+        <div class="categories-section">
+            <h2>Categories</h2>
+            <div id="categories-container" class="categories-list">
+                <span class="category active" onclick="chooseCategory('all', this)">All</span>
+            </div>
+            <div class="line"></div>
+        </div>
+
+        <div class="content-row">
+            <aside class="left-sidebar">
+                <div class="filter-wrapper">
+                    <div class="filter-title">
+                        <span>Filter</span>
+                        <i class="fa-solid fa-filter"></i>
+                    </div>
+
+                    <div class="filter-item">
+                        <label>Spiciness: <span id="spice-value">Not Chosen</span></label>
+                        <input type="range" id="spice-range" min="0" max="4" value="4">
+                    </div>
+
+                    <div class="filter-item checkbox-group">
+                        <label class="check-box">
+                            <input type="checkbox" id="check-nuts">
+                            <span class="checkmark"></span>
+                            No Nuts
+                        </label>
+                        <label class="check-box">
+                            <input type="checkbox" id="check-veg">
+                            <span class="checkmark"></span>
+                            Vegetarian Only
+                        </label>
+                    </div>
+
+                    <button class="btn reset-btn" onclick="resetAll()">Reset</button>
+                    <button class="btn apply-btn" onclick="applyFilters()">Apply Filter</button>
+                </div>
+            </aside>
+
+            <main class="products-section" id="products-list">
+                <p>იტვირთება...</p>
+            </main>
+        </div>
+    </div>
+
+    <div id="cart-modal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Shopping Cart</h3>
+                <span class="close-icon" onclick="toggleCart()">&times;</span>
+            </div>
+            <div id="cart-content" class="modal-body"></div>
+            <div class="modal-footer">
+                <div class="total-text">Total: $<span id="total-price">0.00</span></div>
+                <button class="btn apply-btn full-width">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="login-modal" class="modal-overlay hidden">
+        <div class="modal-box auth-box">
+            <span class="close-icon" onclick="closeAllModals()">&times;</span>
+            <h2>Login</h2>
+            <form onsubmit="loginUser(event)">
+                <input type="email" id="login-email" placeholder="Email Address" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit" class="btn apply-btn full-width">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="register-modal" class="modal-overlay hidden">
+        <div class="modal-box auth-box">
+            <span class="close-icon" onclick="closeAllModals()">&times;</span>
+            <h2>Register</h2>
+            <form onsubmit="registerUser(event)">
+                <input type="text" id="reg-name" placeholder="Full Name" required>
+                <input type="email" id="reg-email" placeholder="Email Address" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit" class="btn apply-btn full-width">Register</button>
+            </form>
+        </div>
+    </div>
+
+
+    <script src="app.js"></script>
+</body>
+
+</html>
